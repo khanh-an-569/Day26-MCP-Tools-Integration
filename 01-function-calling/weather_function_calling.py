@@ -9,6 +9,12 @@ Cách chạy:
     python weather_function_calling.py
 """
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from google import genai
 from google.genai import types
 

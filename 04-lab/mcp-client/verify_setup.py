@@ -82,7 +82,9 @@ def check_mcp_server():
     """Check if MCP server is accessible"""
     print("\n🔍 Checking MCP server connectivity...")
     
-    server_url = "https://weather-mcp-server-oze7nwnjba-as.a.run.app"
+    from dotenv import load_dotenv
+    load_dotenv()
+    server_url = os.getenv("MCP_SERVER_URL", "https://weather-mcp-server-oze7nwnjba-as.a.run.app")
     
     try:
         import httpx
@@ -95,7 +97,7 @@ def check_mcp_server():
         
         status_code = asyncio.run(test_connection())
         
-        if status_code in [200, 404]:  # 404 is expected for GET on MCP endpoint
+        if status_code in [200, 404, 406]:  # 404/406 is expected for GET on SSE MCP endpoint
             print(f"✅ MCP server reachable at {server_url}")
             return True
         else:
